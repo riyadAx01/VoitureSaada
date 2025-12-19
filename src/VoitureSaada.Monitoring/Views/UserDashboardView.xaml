@@ -1,0 +1,342 @@
+<UserControl x:Class="VoitureSaada.Monitoring.Views.UserDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             Background="{StaticResource WindowBackgroundBrush}">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="40,30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                <TextBlock Text="Dashboard Overview" 
+                          FontSize="28" 
+                          FontWeight="Bold" 
+                          Foreground="{StaticResource TextPrimaryBrush}"/>
+                <TextBlock Text="Monitor your car rental business at a glance" 
+                          FontSize="14" 
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Statistics Cards -->
+            <Grid Grid.Row="1" Margin="0,0,0,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Users Card -->
+                <materialDesign:Card Grid.Column="0" Margin="0,0,15,0" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Border Background="#E3F2FD" 
+                                   Width="48" Height="48" 
+                                   CornerRadius="24"
+                                   Margin="0,0,15,0">
+                                <Path Data="{StaticResource Icon_Users}" 
+                                      Width="24" Height="24"
+                                      Fill="{StaticResource PrimaryBrush}"
+                                      Stretch="Uniform"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Total Users" 
+                                          FontSize="13" 
+                                          Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <TextBlock x:Name="TxtTotalUsers" 
+                                          Text="0" 
+                                          FontSize="28" 
+                                          FontWeight="Bold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon_TrendUp}" 
+                                  Width="12" Height="12"
+                                  Fill="{StaticResource SuccessBrush}"
+                                  Stretch="Uniform"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,5,0"/>
+                            <TextBlock Text="+12% from last month" 
+                                      FontSize="12"
+                                      Foreground="{StaticResource SuccessBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- Active Rentals Card -->
+                <materialDesign:Card Grid.Column="1" Margin="0,0,15,0" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Border Background="#FFF3E0" 
+                                   Width="48" Height="48" 
+                                   CornerRadius="24"
+                                   Margin="0,0,15,0">
+                                <Path Data="{StaticResource Icon_Key}" 
+                                      Width="20" Height="20"
+                                      Stroke="{StaticResource WarningBrush}" StrokeThickness="2"
+                                      Stretch="Uniform"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Active Rentals" 
+                                          FontSize="13" 
+                                          Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <TextBlock x:Name="TxtActiveRentals" 
+                                          Text="0" 
+                                          FontSize="28" 
+                                          FontWeight="Bold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="TrendingUp" 
+                                                    Width="16" Height="16"
+                                                    Foreground="{StaticResource SuccessBrush}"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,5,0"/>
+                            <TextBlock Text="+8% from last week" 
+                                      FontSize="12"
+                                      Foreground="{StaticResource SuccessBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- Total Revenue Card -->
+                <materialDesign:Card Grid.Column="2" Margin="0,0,15,0" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Border Background="#E8F5E9" 
+                                   Width="48" Height="48" 
+                                   CornerRadius="24"
+                                   Margin="0,0,15,0">
+                                <Path Data="{StaticResource Icon_Money}" 
+                                      Width="24" Height="24"
+                                      Stroke="{StaticResource SuccessBrush}" StrokeThickness="2"
+                                      Stretch="Uniform"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Total Revenue" 
+                                          FontSize="13" 
+                                          Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="TxtTotalRevenue" 
+                                              Text="0" 
+                                              FontSize="28" 
+                                              FontWeight="Bold"
+                                              Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text=" DH" 
+                                              FontSize="16" 
+                                              FontWeight="SemiBold"
+                                              Foreground="{StaticResource TextSecondaryBrush}"
+                                              VerticalAlignment="Bottom"
+                                              Margin="3,0,0,4"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="TrendingUp" 
+                                                    Width="16" Height="16"
+                                                    Foreground="{StaticResource SuccessBrush}"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,5,0"/>
+                            <TextBlock Text="+24% from last month" 
+                                      FontSize="12"
+                                      Foreground="{StaticResource SuccessBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- Fleet Size Card -->
+                <materialDesign:Card Grid.Column="3" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Border Background="#F3E5F5" 
+                                   Width="48" Height="48" 
+                                   CornerRadius="24"
+                                   Margin="0,0,15,0">
+                                <Path Data="{StaticResource Icon_Fleet}" 
+                                      Width="24" Height="24"
+                                      Fill="#9C27B0"
+                                      Stretch="Uniform"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Fleet Size" 
+                                          FontSize="13" 
+                                          Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <TextBlock x:Name="TxtFleetSize" 
+                                          Text="0" 
+                                          FontSize="28" 
+                                          FontWeight="Bold"
+                                          Foreground="{StaticResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                            <Path Data="{StaticResource Icon_Check}" 
+                                  Width="12" Height="12"
+                                  Fill="{StaticResource SuccessBrush}"
+                                  Stretch="Uniform"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,5,0"/>
+                            <TextBlock x:Name="TxtAvailableVehicles" 
+                                      Text="0 available" 
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+            </Grid>
+
+            <!-- Charts Row -->
+            <Grid Grid.Row="2" Margin="0,0,0,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Revenue Trend Chart -->
+                <materialDesign:Card Grid.Column="0" Margin="0,0,15,0" Padding="25">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="280"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="Revenue Trend" 
+                                      FontSize="18" 
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Last 7 days performance" 
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="0,3,0,0"/>
+                        </StackPanel>
+
+                        <lvc:CartesianChart Grid.Row="1" 
+                                          Series="{Binding RevenueSeries}"
+                                          LegendLocation="None">
+                            <lvc:CartesianChart.AxisX>
+                                <lvc:Axis Title="Day" Labels="{Binding DayLabels}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </lvc:CartesianChart.AxisX>
+                            <lvc:CartesianChart.AxisY>
+                                <lvc:Axis Title="Revenue (DH)" LabelFormatter="{Binding YFormatter}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </lvc:CartesianChart.AxisY>
+                        </lvc:CartesianChart>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- Fleet Status Distribution Pie Chart -->
+                <materialDesign:Card Grid.Column="1" Margin="15,0,0,0" Padding="25">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="280"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="Fleet Status" 
+                                      FontSize="18" 
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Vehicle availability distribution" 
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="0,3,0,0"/>
+                        </StackPanel>
+
+                        <lvc:PieChart Grid.Row="1" 
+                                     Series="{Binding FleetStatusSeries}" 
+                                     LegendLocation="Right" 
+                                     InnerRadius="60"
+                                     Hoverable="True">
+                            <lvc:PieChart.ChartLegend>
+                                <lvc:DefaultLegend BulletSize="12" Foreground="{StaticResource TextPrimaryBrush}" />
+                            </lvc:PieChart.ChartLegend>
+                        </lvc:PieChart>
+                    </Grid>
+                </materialDesign:Card>
+            </Grid>
+            <!-- Recent Activity -->
+            <materialDesign:Card Grid.Row="3" Padding="25">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                        <TextBlock Text="Recent Activity" 
+                                  FontSize="18" 
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Latest system events and user actions" 
+                                  FontSize="12"
+                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                  Margin="0,3,0,0"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="UsersGrid" 
+                             Grid.Row="1"
+                             AutoGenerateColumns="False"
+                             CanUserAddRows="False"
+                             CanUserDeleteRows="False"
+                             IsReadOnly="True"
+                             HeadersVisibility="Column"
+                             GridLinesVisibility="None"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="120"/>
+                            <DataGridTextColumn Header="Created At" Binding="{Binding CreatedAt, StringFormat='yyyy-MM-dd HH:mm'}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

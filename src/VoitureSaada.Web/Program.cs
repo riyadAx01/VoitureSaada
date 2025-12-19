@@ -1,7 +1,24 @@
+using VoitureSaada.Web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Register DatabaseHelper with connection string from configuration
+builder.Services.AddScoped<DatabaseHelper>(sp => 
+    new DatabaseHelper(builder.Configuration.GetConnectionString("DefaultConnection")!));
+
+// Register PasswordHasher
+builder.Services.AddScoped<PasswordHasher>();
+
+builder.Services.AddDistributedMemoryCache(); // Required for Session
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 var app = builder.Build();
 
@@ -14,9 +31,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+app.UseSession();
 
 app.MapStaticAssets();
 

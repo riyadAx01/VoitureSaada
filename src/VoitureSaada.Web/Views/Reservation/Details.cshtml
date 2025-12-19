@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Confirm Reservation";
+}
+
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Back to Browse Cars
+        </a>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-custom p-0">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img src="/images/@Model.ImagePath" class="img-fluid rounded-start h-100 object-fit-cover" alt="@Model.Brand @Model.Model" onerror="this.src='https://via.placeholder.com/400x300'">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body p-4">
+                            <h3 class="text-themed mb-3">@Model.Brand @Model.Model</h3>
+                            <div class="mb-4">
+                                <span class="badge bg-primary fs-6">@Model.Status</span>
+                                <span class="badge bg-secondary fs-6 ms-2">@Model.CollectionName</span>
+                            </div>
+                            
+                            <h4 class="text-primary fw-bold mb-4">@Model.PricePerDay.ToString("0") DH <span class="text-muted fs-6 fw-normal">/ day</span></h4>
+                            
+                            <hr class="border-themed" />
+                            
+                            <form asp-action="Confirm" method="post">
+                                <input type="hidden" name="carId" value="@Model.Id" />
+                                
+                                <div class="mb-3">
+                                    <label class="form-label text-themed-secondary">Confirm Payment</label>
+                                    <div class="form-text text-muted mb-2">Please enter your secure password to authorize the transaction.</div>
+                                    <input type="password" name="password" class="form-control border-themed" placeholder="Enter Password" required>
+                                </div>
+                                
+                                @if(TempData["Error"] != null)
+                                {
+                                    <div class="alert alert-danger px-3 py-2">@TempData["Error"]</div>
+                                }
+
+                                <button type="submit" class="btn btn-success w-100 py-2 fw-bold mt-2">Confirm Payment & Reserve</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

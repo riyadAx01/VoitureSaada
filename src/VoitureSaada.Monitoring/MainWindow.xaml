@@ -4,9 +4,229 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VoitureSaada.Monitoring"
+        xmlns:converters="clr-namespace:VoitureSaada.Monitoring.Converters"
+        xmlns:views="clr-namespace:VoitureSaada.Monitoring.Views"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="VoitureSaada Monitoring" 
+        Height="800" Width="1400"
+        WindowStartupLocation="CenterScreen" 
+        WindowState="Maximized"
+        Background="{StaticResource WindowBackgroundBrush}"
+        TextElement.Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="Segoe UI">
 
-    </Grid>
+    <Window.Resources>
+        <converters:IconConverter x:Key="IconConverter"/>
+        
+        <!-- Page Transition Animation -->
+        <Storyboard x:Key="PageTransition">
+            <DoubleAnimation Storyboard.TargetName="MainContent" 
+                           Storyboard.TargetProperty="Opacity"
+                           From="0" To="1" Duration="0:0:0.3"/>
+            <DoubleAnimation Storyboard.TargetName="MainContent" 
+                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                           From="20" To="0" Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        
+        <!-- Tab Button Style -->
+        <Style x:Key="TabButtonStyle" TargetType="RadioButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Border" 
+                                Background="Transparent" 
+                                BorderThickness="0,0,0,3"
+                                BorderBrush="Transparent"
+                                Padding="20,12">
+                            <StackPanel Orientation="Horizontal">
+                                <!-- Replaced PackIcon with Path using Converter and SystemIconStyle -->
+                                <Path x:Name="Icon"
+                                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource IconConverter}}"
+                                      Width="16" Height="16"
+                                      Stretch="Uniform"
+                                      Stroke="{StaticResource TextSecondaryBrush}"
+                                      StrokeThickness="1.5"
+                                      Margin="0,0,10,0"/>
+                                <TextBlock x:Name="Text"
+                                          Text="{TemplateBinding Content}"
+                                          FontSize="14"
+                                          FontWeight="Medium"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background">
+                                    <Setter.Value>
+                                        <SolidColorBrush Color="#2196F3" Opacity="0.1"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="Icon" Property="Stroke" Value="{StaticResource TextPrimaryBrush}"/>
+                                <Setter TargetName="Text" Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="Icon" Property="Stroke" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="Icon" Property="StrokeThickness" Value="2"/>
+                                <Setter TargetName="Text" Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="Text" Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <materialDesign:DialogHost>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Navigation Bar -->
+            <Border Grid.Row="0" 
+                   Background="{StaticResource CardBackgroundBrush}"
+                   BorderBrush="{StaticResource BorderBrush}"
+                   BorderThickness="0,0,0,1">
+                <Grid Height="60">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                     <!-- Logo Section -->
+                     <StackPanel Grid.Column="0" 
+                                Orientation="Horizontal" 
+                                Margin="25,0"
+                                VerticalAlignment="Center">
+                         <Path Data="{StaticResource Icon_Car}" 
+                               Width="28" Height="28" 
+                               Fill="{StaticResource PrimaryBrush}"
+                               Stretch="Uniform"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock FontSize="18" FontWeight="Bold">
+                                <Run Text="Voiture" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <Run Text="Saada" Foreground="{StaticResource PrimaryBrush}"/>
+                            </TextBlock>
+                            <TextBlock Text="Admin Dashboard" 
+                                      FontSize="10" 
+                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Navigation Tabs -->
+                    <StackPanel Grid.Column="1" 
+                               Orientation="Horizontal" 
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Stretch">
+                        <RadioButton x:Name="TabDashboard" 
+                                    Content="Dashboard" 
+                                    Tag="ViewDashboard"
+                                    Style="{StaticResource TabButtonStyle}"
+                                    Checked="Tab_Checked"
+                                    IsChecked="True"/>
+                        
+                        <RadioButton x:Name="TabVehicles" 
+                                    Content="Vehicles" 
+                                    Tag="CarSide"
+                                    Style="{StaticResource TabButtonStyle}"
+                                    Checked="Tab_Checked"/>
+                        
+                        <RadioButton x:Name="TabCollections" 
+                                    Content="Collections" 
+                                    Tag="List"
+                                    Style="{StaticResource TabButtonStyle}"
+                                    Checked="Tab_Checked"/>
+
+                        <RadioButton x:Name="TabFleet" 
+                                    Content="Fleet Overview" 
+                                    Tag="Chart"
+                                    Style="{StaticResource TabButtonStyle}"
+                                    Checked="Tab_Checked"/>
+                        
+                        <RadioButton x:Name="TabStatistics" 
+                                    Content="Statistics" 
+                                    Tag="Chart"
+                                    Style="{StaticResource TabButtonStyle}"
+                                    Checked="Tab_Checked"/>
+                        
+                        <RadioButton x:Name="TabSettings" 
+                                    Content="Settings" 
+                                    Tag="Cog"
+                                    Style="{StaticResource TabButtonStyle}"
+                                    Checked="Tab_Checked"/>
+                    </StackPanel>
+
+                    <!-- User Section -->
+                    <StackPanel Grid.Column="2" 
+                               Orientation="Horizontal" 
+                               Margin="25,0"
+                               VerticalAlignment="Center">
+                        <!-- Theme Toggle -->
+                        <Button x:Name="BtnTheme" 
+                               Click="ToggleTheme_Click"
+                               Style="{StaticResource MaterialDesignIconButton}"
+                               ToolTip="Toggle Theme"
+                               Width="36" Height="36"
+                               Margin="0,0,10,0">
+                            <materialDesign:PackIcon Kind="Brightness6" Width="20" Height="20"/>
+                        </Button>
+
+                        <!-- User Profile -->
+                        <Border Background="{StaticResource PrimaryBrush}"
+                               Width="36" Height="36"
+                               CornerRadius="18"
+                               Margin="0,0,10,0">
+                            <TextBlock Text="A" 
+                                      FontSize="16" 
+                                      FontWeight="Bold"
+                                      Foreground="White"
+                                      HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,15,0">
+                            <TextBlock Text="admin" 
+                                      FontWeight="SemiBold"
+                                      FontSize="13"
+                                      Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Administrator" 
+                                      FontSize="11"
+                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+
+                        <!-- Logout Button -->
+                        <Button Click="Logout_Click"
+                               Style="{StaticResource MaterialDesignIconButton}"
+                               ToolTip="Logout"
+                               Width="36" Height="36">
+                            <materialDesign:PackIcon Kind="Logout" Width="20" Height="20"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <Border Grid.Row="1" Background="{StaticResource WindowBackgroundBrush}">
+                <ContentControl x:Name="MainContent" 
+                               Margin="0" 
+                               Opacity="0">
+                    <ContentControl.RenderTransform>
+                        <TranslateTransform Y="20"/>
+                    </ContentControl.RenderTransform>
+                </ContentControl>
+            </Border>
+        </Grid>
+    </materialDesign:DialogHost>
 </Window>

@@ -22,8 +22,12 @@ BEGIN
 
     -- Insert Default Admin (admin0x0A / admin123)
     -- In real app, hash this. For demo/mock as requested:
-    INSERT INTO Users (Username, PasswordHash, Role) 
-    VALUES ('admin0x0A', 'admin123', 'Admin');
+    INSERT INTO Users (Username, PasswordHash, Role, Email) 
+    VALUES ('admin0x0A', 'admin123', 'Admin', 'admin@voituresaada.com');
+
+    -- Default Client
+    INSERT INTO Users (Username, PasswordHash, Role, Email)
+    VALUES ('RiyadClient', '123456789', 'Client', 'riyadxelb@gmail.com');
 END
 GO
 

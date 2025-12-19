@@ -1,0 +1,117 @@
+@model System.Data.DataTable
+@{
+    ViewData["Title"] = "My Documents";
+}
+
+<div class="container-fluid py-4">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Back to Browse Cars
+        </a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-themed mb-2">My Documents</h2>
+            <p class="text-muted">Download and view all your reservation documents</p>
+        </div>
+    </div>
+
+    @if(Model.Rows.Count == 0)
+    {
+        <!-- Empty State -->
+        <div class="text-center py-5">
+            <div class="card card-custom p-5 d-inline-block" style="max-width: 500px;">
+                <i class="bi bi-file-earmark-pdf text-muted mb-3" style="font-size: 4rem;"></i>
+                <h4 class="text-themed mb-2">No Documents Found</h4>
+                <p class="text-muted mb-4">You don't have any reservation documents yet.</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-car-front-fill me-2"></i>Browse Available Cars
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Documents Grid -->
+        <div class="row g-4">
+            @foreach (System.Data.DataRow row in Model.Rows)
+            {
+                var carBrand = row["Brand"].ToString();
+                var carModel = row["Model"].ToString();
+                var imagePath = row["ImagePath"].ToString();
+                var status = row["ReservationStatus"].ToString();
+                var startDate = Convert.ToDateTime(row["StartDate"]);
+                var endDate = Convert.ToDateTime(row["EndDate"]);
+                var pdfPath = row["PdfPath"].ToString();
+                var reservationId = row["ReservationId"].ToString();
+                
+                // Determine status badge color
+                var statusColor = status == "Verified" ? "success" : status == "Pending" ? "warning" : "info";
+                
+                // Generate filename for download
+                var fileName = $"Reservation_{carBrand}_{carModel}_{startDate:yyyyMMdd}.pdf";
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-custom h-100 p-0 border-0">
+                        <!-- Document Preview -->
+                        <div class="position-relative" style="background: linear-gradient(135deg, var(--color-primary) 0%, #1e40af 100%); padding: 60px 20px;">
+                            <div class="text-center">
+                                <i class="bi bi-file-earmark-pdf-fill text-white mb-3" style="font-size: 4rem;"></i>
+                                <h5 class="text-white fw-bold mb-2">@carBrand @carModel</h5>
+                                <span class="badge bg-@statusColor">@status</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Card Body -->
+                        <div class="card-body p-4 bg-themed-card">
+                            <h6 class="text-themed fw-bold mb-3">Reservation Details</h6>
+                            
+                            <!-- Document Details -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small">Reservation ID:</span>
+                                    <span class="text-themed-secondary small">#@reservationId</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small">Start Date:</span>
+                                    <span class="text-themed-secondary small">@startDate.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted small">End Date:</span>
+                                    <span class="text-themed-secondary small">@endDate.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted small">Document:</span>
+                                    <span class="text-themed-secondary small">PDF with QR Code</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <hr class="border-themed" />
+                            <div class="d-grid gap-2">
+                                @if (!string.IsNullOrEmpty(pdfPath))
+                                {
+                                    <a href="~/documents/@pdfPath" class="btn btn-primary btn-sm" download="@fileName">
+                                        <i class="bi bi-download me-2"></i>Download PDF
+                                    </a>
+                                    <a href="~/documents/@pdfPath" class="btn btn-outline-secondary btn-sm" target="_blank">
+                                        <i class="bi bi-eye me-2"></i>View in Browser
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary btn-sm" disabled>
+                                        <i class="bi bi-x-circle me-2"></i>Document Not Available
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
